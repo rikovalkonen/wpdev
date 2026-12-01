@@ -173,7 +173,7 @@ func TestDockerImport(t *testing.T) {
 				old := executeProcess
 				injected := false
 				executeProcess = func(cmd *exec.Cmd) error {
-					if !injected && strings.Contains(strings.Join(cmd.Args, " "), " up -d --build --wait") && cmd.Dir == c.Root {
+					if !injected && strings.HasSuffix(strings.Join(cmd.Args, " "), " "+strings.Join(upArgs(false), " ")) && cmd.Dir == c.Root {
 						injected = true
 						return fmt.Errorf("injected failure starting localized stack")
 					}
