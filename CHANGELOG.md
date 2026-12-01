@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6 — 2026-12-01
 
 - `start` and `rebuild` recreate containers that Docker left without a network
   after a failed start, typically when ports 80/443 or the database port were
@@ -17,6 +17,14 @@
   after WordPress resets error reporting. Other diagnostics remain visible.
 - Create the isolated theme root so imports do not trigger WordPress's
   theme-registration notice, and show progress during URL replacement passes.
+- URL localization runs `wp search-replace` as a plain string replacement,
+  without `--regex` and `--precise`. Mapped URLs are still replaced longest
+  first, but a URL is no longer required to end at a boundary: unrelated URLs
+  in the database that merely start with a mapped URL (for example
+  `https://example.com.au` for `https://example.com`) are rewritten too.
+
+The release binary targets macOS Apple Silicon (`darwin/arm64`). Other platforms
+can build from source.
 
 ## 0.5 — 2026-10-21
 

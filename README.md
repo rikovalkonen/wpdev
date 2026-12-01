@@ -10,7 +10,7 @@ mkcert HTTPS, and subdirectory or subdomain multisite networks.
 - Local DNS for your `.test` domains (see below).
 
 Download the macOS Apple Silicon binary and its SHA-256 checksum from
-[release 0.5](https://github.com/rikovalkonen/wpdev/releases/tag/0.5), or build
+[release 0.6](https://github.com/rikovalkonen/wpdev/releases/tag/0.6), or build
 from source on other platforms:
 
 ```sh

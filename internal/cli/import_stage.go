@@ -9,7 +9,6 @@ import (
 	"io"
 	"os"
 	"path/filepath"
-	"regexp"
 	"strings"
 
 	"gopkg.in/yaml.v3"
@@ -239,11 +238,10 @@ func (s *importStage) localize(p *importPlan, source []byte) ([]byte, error) {
 			if pass == 1 {
 				old, next = r.placeholder, r.target
 			}
-			// Require a URL boundary after the host/path. Escaped JSON strings
-			// use a backslash before their slash/quote delimiters.
-			pattern := regexp.QuoteMeta(old) + `(?=$|[/\\?#\s"'<>])`
+			// Plain literal replacement: longer URLs are replaced first (see
+			// plan ordering), so a root URL never clobbers a more specific one.
 			fmt.Fprintf(os.Stdout, "Localizing URLs: pass %d/2, mapping %d/%d\n", pass+1, i+1, len(replacements))
-			if err = s.wp(os.Stdout, urlArg, "search-replace", pattern, next, "--regex", "--precise", "--all-tables-with-prefix", "--skip-columns=guid", "--report-changed-only"); err != nil {
+			if err = s.wp(os.Stdout, urlArg, "search-replace", old, next, "--all-tables-with-prefix", "--skip-columns=guid", "--report-changed-only"); err != nil {
 				return nil, err
 			}
 		}
